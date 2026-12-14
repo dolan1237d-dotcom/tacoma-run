@@ -1,0 +1,32 @@
+
+name: Build Tacoma Run 253 for Windows
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Get game files
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Windows app
+        run: npm run electron:build
+
+      - name: Save Windows app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tacoma-Run-253-Windows
+          path: release/*.exe
+          if-no-files-found: error

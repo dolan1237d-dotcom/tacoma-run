@@ -7,8 +7,9 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
+    return {
+    base: './',
     plugins: [
-      react(),
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',

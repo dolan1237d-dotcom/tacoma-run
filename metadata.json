@@ -1,0 +1,6 @@
+{
+  "name": "Tacoma Run 253",
+  "description": "Open-world Tacoma, WA driving and action game spanning Spanaway, Lakewood, South Tacoma, Downtown, Ruston Way, and Point Defiance with realistic driving physics and local landmarks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

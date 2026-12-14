@@ -1,0 +1,73 @@
+TACOMA RUN 253 — TERRAIN & FREEWAY ACCURACY UPGRADE
+===================================================
+
+IMPORTANT: This package preserves the existing game project and its current map data. The included instructions describe the next upgrade; they are NOT a claim that real-world elevation or interchange geometry has already been imported.
+
+PROJECT RULES
+-------------
+1. Keep all current map boundaries, road centerline coordinates, building locations, landmarks, and gameplay features.
+2. Do not remove or relocate Tacoma Dome, Stadium High School, Stadium Bowl, PLU, Stewart Middle School, Mount Tahoma High School, or any existing mapped areas.
+3. Do not reintroduce Puyallup.
+4. Preserve the existing GIS road and building datasets. Make changes additive and keep a backup of every modified file.
+5. Do not invent elevation values or freeway ramp coordinates. Use real geographic source data and document its source, date, coordinate reference system, units, and transformation.
+
+PART A — REAL TERRAIN / GEOLOGY
+-------------------------------
+Goal: replace or calibrate approximate procedural hills using real elevation data while retaining the existing game coordinate system.
+
+Data to use:
+- USGS 3D Elevation Program (3DEP) DEM or the best available high-resolution elevation raster covering the existing Tacoma/Pierce County game boundary.
+- Prefer 1-meter or 1/3-arc-second elevation where available; use the highest quality continuous coverage available.
+- Use local county/city LiDAR-derived bare-earth DEM where publicly available and suitable.
+- Use the DEM's actual vertical datum and units. Convert horizontal coordinates into the project's local projected coordinate system consistently.
+
+Implementation:
+- Clip the DEM to the current game boundary; do not expand or shift the map.
+- Resample to a terrain mesh resolution appropriate for performance, preserving sharp bluffs, ravines, shorelines, and road cuts.
+- Preserve real elevation differences around Point Defiance, Ruston, North Tacoma, Stadium District, downtown, Hilltop, South Tacoma, East Tacoma, Midland, Parkland, PLU, and Spanaway.
+- Point Defiance must remain a peninsula with its actual shoreline, bluffs, slopes, and interior relief.
+- Preserve Stadium Bowl's recognizable carved amphitheater shape.
+- Avoid artificial spikes, terraces, noisy bumps, and exaggerated hill heights.
+- Ensure the terrain mesh, collision surface, minimap relief, and vehicle ground-height sampling all use the same elevation model.
+- Add a transition/blending method only at the DEM edge; do not blur away real cliffs or road cuts.
+
+PART B — GRADE-SEPARATED FREEWAYS AND RAMPS
+-------------------------------------------
+Goal: represent freeway decks, surface roads, bridges, underpasses, and ramps at their correct separate elevations.
+
+Use real GIS road centerlines and interchange geometry. Prefer authoritative transportation GIS from WSDOT, City of Tacoma, and Pierce County; OpenStreetMap may supplement missing ramp geometry. Verify against current aerial imagery and official interchange maps.
+
+Required areas:
+- I-5 through Tacoma and its connections with I-705.
+- I-705 along downtown and the Thea Foss Waterway.
+- SR-509 / I-705 connection near South 21st Street.
+- I-705 connections toward Stadium Way and Schuster Parkway.
+- I-5 / Tacoma Dome area connections and ramps.
+- SR-16 / Narrows Bridge approaches.
+- SR-512 and Pacific Avenue crossings in Parkland.
+- All mapped freeway on-ramps, off-ramps, collector/distributor lanes, frontage roads, and merges within the existing game boundary.
+
+Implementation requirements:
+- Add explicit per-road vertical metadata (for example: ground, elevated, tunnel/underpass, ramp) and, where needed, a bridge/tunnel structure ID and deck elevation profile.
+- Do not infer every highway is a bridge. Do not elevate every segment of a freeway uniformly.
+- Use separate road surfaces and collision layers at crossings. A road passing below a freeway must remain drivable beneath it.
+- Create continuous, smooth vertical profiles for ramps from surface level to freeway deck level. Avoid abrupt height jumps.
+- Keep ramp connections attached to the correct freeway direction and surface street. Preserve one-way direction, lane count, lane widths, merge/diverge geometry, and turn restrictions where source data supports them.
+- Add retaining walls, cut slopes, embankments, bridge piers, barriers, and realistic shadows where appropriate.
+- Ensure the terrain does not rise through bridge decks, and that bridges do not float far above the ground at their abutments.
+- Keep road markings, collision, vehicle navigation, minimap drawing, and player ground sampling consistent with the same vertical-level data.
+- At grade-separated crossings, vehicles must not switch to the wrong road level just because the roads overlap in X/Z.
+
+PART C — VALIDATION
+-------------------
+Before declaring the upgrade complete:
+1. Compare the terrain against the source DEM at multiple known locations and verify elevations/relative relief.
+2. Drive the player across roads that pass beneath bridges and confirm the player stays on the lower road.
+3. Drive every freeway entrance and exit in both directions where applicable.
+4. Check that ramps connect smoothly and do not end abruptly or intersect the wrong roadway.
+5. Inspect Point Defiance for buried roads, terrain covering roads, floating roads, and collision mismatches.
+6. Confirm Tacoma Dome, Stadium High School, Stadium Bowl, PLU, Stewart Middle School, and Mount Tahoma High School remain in their existing positions.
+7. Run the TypeScript check and production build. Report any failures honestly.
+8. Provide a concise change log listing the source datasets, affected files, and any areas that still need manual review.
+
+DO NOT claim real-world accuracy unless the actual source elevation and road/interchange data were imported and checked. If a dataset is unavailable, leave the affected geometry unchanged and report the limitation rather than inventing it.

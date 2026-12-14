@@ -1,0 +1,24 @@
+TACOMA RUN 253 — BUILDING REALISM UPGRADE
+
+This patch starts the building-appearance upgrade while preserving the existing map geography.
+
+DIRECT CODE CHANGE INCLUDED:
+- Residential HOUSE buildings now use pitched gable roof geometry rather than the previous flat roof cap.
+- Residential houses receive simple front-facing window, front-door, and garage-door details.
+- These are instanced by existing 1800m building tiles to keep draw calls manageable.
+- Existing building footprints, coordinates, orientations, heights, colors, roads, terrain, and landmarks are not relocated or replaced.
+- Non-house building roof rendering remains unchanged.
+
+IMPORTANT LIMITATIONS:
+- This is a first visual pass, not a survey-accurate reconstruction of every individual house.
+- Schools such as Mount Tahoma High School and Stewart Middle School still need individually modeled architecture. The current GIS building data provides footprints and broad styles, but does not contain enough architectural detail to reproduce those campuses automatically.
+- Commercial, apartment, industrial, and landmark buildings still need additional style-specific geometry and reference-based modeling.
+
+NEXT PASS RECOMMENDATION:
+Use current real-world reference photos for Mount Tahoma High School, Stewart Middle School, PLU buildings, Tacoma Mall, and major downtown landmarks. Replace only the 3D mesh/design for each structure; retain its existing coordinates, footprint alignment, rotation, and road/terrain relationships. Do not move map features or regenerate GIS roads.
+
+To validate in a full Node environment:
+  npm install
+  npm run build
+
+Original uploaded project was left unchanged. This ZIP is a separate patched copy.

@@ -1,0 +1,44 @@
+TACOMA RUN 253 — MAP SCOPE AND GEOGRAPHY INSTRUCTIONS
+
+This file is an instruction brief for the next map update. It does not itself change the game code. Read it before making any edits.
+
+MAIN GOAL
+Correct and improve the existing Tacoma-centered map INSIDE its current intended geographic footprint. Prioritize geographic accuracy and detail, not expanding the map's size.
+
+KEEP THE INTENDED AREA
+- Point Defiance and Ruston
+- North End and Downtown Tacoma
+- University Place
+- Lakewood
+- South Tacoma
+- Eastside
+- Parkland and Pacific Lutheran University (PLU)
+- Spanaway toward the southern edge
+
+DO NOT
+- Expand the map eastward into Puyallup.
+- Add Puyallup or other surrounding cities outside the intended map boundaries.
+- Increase the map footprint just to make the map appear larger.
+- Remove existing working gameplay features.
+- Redesign Tacoma Dome or Stadium High School; preserve their current appearance.
+
+IMPROVE WITHIN THE EXISTING BOUNDARIES
+1. Correct the real-world placement and shape of roads, intersections, neighborhoods, and landmarks.
+2. Add missing major roads and smaller residential streets/side roads where they belong.
+3. Correct road connections and avoid invented or misplaced roads.
+4. Make Point Defiance a real peninsula extending into Puget Sound, with a continuous, believable shoreline.
+5. Improve realistic terrain, hills, slopes, elevation, wooded areas, and forests.
+6. Represent PLU as a multi-building campus, not one single building.
+7. Keep the existing Tacoma-centered coverage and southern edge near Spanaway.
+
+SAFE-EDIT REQUIREMENTS
+- Inspect the existing map data and map bounds before changing anything.
+- Identify the current map boundary values and preserve them unless a small correction is essential to match the intended footprint above.
+- Do not replace the whole map with a new generic map.
+- Preserve existing landmarks, player/game systems, roads, buildings, and custom content unless a specific correction requires changing them.
+- Make a backup before editing.
+- After editing, verify the map still loads and the game runs.
+- Report exactly what changed, especially any boundary changes. If unsure about a road or boundary, do not invent it; explain what needs confirmation.
+
+SUCCESS CRITERION
+The result should look like a more accurate and detailed Tacoma-centered map, not a larger map that adds Puyallup.

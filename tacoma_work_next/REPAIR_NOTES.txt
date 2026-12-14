@@ -1,0 +1,12 @@
+Tacoma Run 253 - visible roads, Parkland grid, and Pacific Ave / SR-512 crossing
+
+Changes in this pass:
+- Fixed the 3D road ribbon triangle winding so the asphalt top faces point upward. The previous winding generated downward-facing triangles, which Three.js culled from the normal above-road camera view; this was the likely root cause of roads not appearing even after raising them.
+- Added a Pacific Avenue overpass profile at the SR-512 crossing in Parkland so Pacific Ave passes above the east-west freeway rather than both road surfaces occupying the same height.
+- Added a connected Parkland / PLU local street grid: 112th Street S, Park Avenue S, 116th Street S, 121st Street S / PLU campus access, and 124th Street S.
+- Kept the Stadium Bowl and existing terrain work intact.
+
+Notes:
+- The new Parkland street layout is an in-game approximation tied into the current world coordinate grid, not survey-grade GIS data.
+- The original ZIP is not modified.
+- Run `npm install` and `npm run build` in the project folder to validate/build in a full Node environment.

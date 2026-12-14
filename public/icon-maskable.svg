@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="skyM" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="70%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed solid background for maskable safe zone -->
+  <rect width="512" height="512" fill="url(#skyM)"/>
+  <!-- Inner 72% safe-zone icon -->
+  <g transform="translate(72, 72) scale(0.71875)">
+    <polygon points="48,332 178,196 244,242 292,164 464,332" fill="#334155"/>
+    <polygon points="292,164 258,216 284,210 305,222 330,206" fill="#f8fafc"/>
+    <path d="M108,332 A110,72 0 0,1 328,332 Z" fill="#cbd5e1" opacity="0.9"/>
+    <rect x="32" y="332" width="448" height="72" rx="16" fill="#090d14"/>
+    <polygon points="244,338 268,338 274,400 238,400" fill="#f59e0b"/>
+    <text x="256" y="138" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="96" fill="#f59e0b" letter-spacing="4">253</text>
+  </g>
+</svg>

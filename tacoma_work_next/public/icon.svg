@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="62%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d14"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#sky)"/>
+  <!-- Mount Rainier silhouette -->
+  <polygon points="48,332 178,196 244,242 292,164 464,332" fill="#334155"/>
+  <polygon points="292,164 258,216 284,210 305,222 330,206" fill="#f8fafc"/>
+  <!-- Tacoma Dome silhouette -->
+  <path d="M108,332 A110,72 0 0,1 328,332 Z" fill="#cbd5e1" opacity="0.9"/>
+  <!-- Highway & center stripe -->
+  <path d="M0,332 L512,332 L512,512 L0,512 Z" fill="url(#road)"/>
+  <polygon points="244,344 268,344 282,512 230,512" fill="#f59e0b"/>
+  <!-- Bold 253 mark -->
+  <text x="256" y="132" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="96" fill="#f59e0b" letter-spacing="4">253</text>
+</svg>
